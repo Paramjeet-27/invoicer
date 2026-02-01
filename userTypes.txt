@@ -1,0 +1,63 @@
+Here is how I think it should be : 
+
+1. Hardcoded Master : super admin : 
+> Highest level of access
+> Can add, remove users, while adding users, it can have option to create different types of users
+> Can change the access level of the users, i.e can change the type of user of existing users
+> View all the users 
+> Can add, edit, remove clients, or products, either one by one or in bulk, can remove useres as well .
+> Can edit and remove organization details so that app starts as fresh
+> Can create invoices
+> The "Reset" Button: Giving the super admin the power to wipe the org details is a great feature for repurposing the software or fixing a messy trial period.
+
+
+2. Admin : admin :
+> Mid level access
+> Can create users, and can create differnt types of users, can remove users 
+> Can view all the users 
+> Can create, products , clients and can edit them as well, can remove them one by one cannot remove any of things in bulk
+> Can edit organization details but cannot remove it
+> Can create invoices
+
+3. Operator :  operator :
+> Lowest level access
+> Can only create invocies
+> Can view products and clients but cannot edit, add, remove them
+> Cannot see all the users
+> Allow Operators to see "Today's Invoices" only, Cannot see previous invoices
+> Cannot change organization details
+
+Good Points : 
+> Once an invoice is marked as finalized, no one (not even the Admin) should be able to delete it. Only the Super Admin should be able to "Cancel" it (which keeps the record but voids the tax). This creates a "Paper Trail" that owners love.
+
+> Improvement: Use that command_logs table we discussed to record every time a role higher than Operator changes a price, a GSTIN, or a Bank account. "Admin X updated price of Item Y" — this is a huge selling point for owners. // We can create a seperate table for audit logs, which can have changes done and who did those changes, and when it was done.
+
+1. Price Override Permissions (The "Trust" Setting)
+The Feature: Can the user change the price of an item while creating an invoice?
+Settings:
+Operator: Blocked (They must sell at the price in the DB. Prevents "under-the-table" deals).
+Admin: Allowed (They are trusted to give custom quotes to big clients).
+Value: This protects the owner's profit margins from being eroded by employees.
+// Seems like a good idea, we can implement it 
+
+3. Data Export Protection (Preventing Data Theft)
+The Feature: Downloading the list of 75+ clients as a CSV/Excel file.
+Settings:
+Operator/Admin: Disabled.
+Super Admin: Enabled.
+Value: In many businesses, the "Client List" is the most valuable asset. If an employee can export it to a USB drive, they can start a competing business. This lock prevents that.
+// Lets make it enabled for admin users
+
+5. "Soft-Delete" vs "Hard-Delete"
+The Feature: Removing a product that is no longer sold.
+Settings:
+Admin: Can "Deactivate" an item (it disappears from voice/search but stays in the DB for old invoices).
+Super Admin: Can "Hard Delete" (completely wipe it if it was a mistake).
+// that will need a isDeleted flag in the DB Right ?
+
+🛠️ Updated Super Admin Capability: "The Clean Slate"
+Since you mentioned the "Reset Button," for a commercial product, you could add:
+
+Feature: Database Backup & Restore.
+Before a Super Admin wipes the data, the app should force a "Backup to Cloud/Local" so the user doesn't call you crying that they accidentally deleted everything.
+//We can add that too as well.
